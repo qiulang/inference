@@ -98,7 +98,7 @@ image build and offline selfcheck remain required for releases.
 Run the same quick check from the repository root:
 
 ```bash
-python -m pip install pydantic packaging orjson pytest uv \
+python -m pip install pydantic packaging msgspec pytest uv \
   'pypiserver[cache]==2.3.2' watchdog==7.1.1
 python -m pytest -q --confcutdir=xinference/deploy/docker/pypiserver/tests \
   xinference/deploy/docker/pypiserver/tests

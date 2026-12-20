@@ -19,7 +19,7 @@ This script loads the *real* engine-dependency definitions
 (``filter_virtualenv_packages_by_markers``) straight from the xinference
 source tree — without installing xinference — so the generated lists can
 never drift from what the runtime actually installs. Only ``pydantic``,
-``packaging`` and ``orjson`` are needed.
+``packaging`` and ``msgspec`` are needed.
 
 Usage:
     python generate_package_lists.py --platform amd64 --out /tmp/out

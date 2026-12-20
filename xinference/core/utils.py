@@ -24,7 +24,7 @@ import weakref
 from enum import Enum
 from typing import Any, Callable, Dict, Generator, List, Optional, Set, Tuple, Union
 
-import orjson
+import msgspec
 from packaging.markers import Marker
 from packaging.requirements import Requirement
 from packaging.utils import canonicalize_name
@@ -465,13 +465,26 @@ def gen_random_string(length: int) -> str:
     return "".join(random.sample(string.ascii_letters + string.digits, length))
 
 
-def json_dumps(o):
-    def _default(obj):
-        if isinstance(obj, BaseModel):
-            return obj.dict()
-        raise TypeError
+# def json_dumps(o):
+#     def _default(obj):
+#         if isinstance(obj, BaseModel):
+#             return obj.dict()
+#         raise TypeError
 
-    return orjson.dumps(o, default=_default)
+#     return orjson.dumps(o, default=_default)
+
+def make_encoder():
+    def enc_hook(obj):
+        if isinstance(obj, BaseModel):
+            return obj.model_dump()
+        raise TypeError(f"Object of type {type(obj)} is not JSON serializable")
+
+    return msgspec.json.Encoder(enc_hook=enc_hook)
+
+encoder = make_encoder()
+
+def json_dumps(o):
+    return encoder.encode(o)
 
 
 def purge_dir(d):

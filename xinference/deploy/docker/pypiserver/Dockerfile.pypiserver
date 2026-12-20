@@ -41,7 +41,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # uv resolves the engine locks; the rest are imports of the list generator
 # and helpers for building sdist wheels.
-RUN pip install --no-cache-dir uv pydantic packaging orjson \
+RUN pip install --no-cache-dir uv pydantic packaging msgspec \
       setuptools wheel cython numpy
 
 WORKDIR /build

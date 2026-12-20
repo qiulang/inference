@@ -28,7 +28,9 @@ class JSONResponse(StarletteJSONResponse):
         try:
             return json_dumps(content)
         except TypeError:
-            # Responses payloads can echo JSON Schema bounds outside orjson's 64-bit int range.
+            # msgspec does not have orjon's 64-bit int range problem, so we don't need to worry about that here. 
+            # Keep this in mind if we ever switch back to orjon for serialization.
+            # Responses payloads can echo JSON Schema bounds outside orjon's 64-bit int range.
             if isinstance(content, dict) and content.get("object") == "response":
                 return super().render(content)
             raise
